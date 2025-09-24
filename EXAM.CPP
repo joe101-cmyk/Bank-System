@@ -2,39 +2,46 @@
 #include <cctype>
 using namespace std;
 
+
+class Validator {
+public:
+    static bool isValidName(const string& n) {
+        if (n.size() < 3 || n.size() > 20) return false;
+        for (char c : n) {
+            if (!isalpha(c) && c != ' ') return false;
+        }
+        return true;
+    }
+    static bool isValidPassword(const string& pass) {
+        if (pass.size() < 8 || pass.size() > 20) return false;
+        for (char c : pass) if (c == ' ') return false;
+        return true;
+    }
+};
+
 class Person {
 protected:
     int id;
     string password, name;
-
 public:
     void setName(string n) {
-        if (n.size() >= 3 && n.size() <= 20) {
-            bool valid = true;
-            for (char c : n) {
-                if (!isalpha(c) && c != ' ') {
-                    valid = false;
-                    break;
-                }
-            }
-            if (valid) name = n;
-        }
+        if (Validator::isValidName(n)) name = n;
     }
     string getName() { return name; }
 
     void setId(int i) { id = i; }
     int getId() { return id; }
 
-    bool isValidPassword(string pass) {
-        if (pass.size() < 8 || pass.size() > 20) return false;
-        for (char c : pass) if (c == ' ') return false;
-        return true;
-    }
-
     void setPassword(string p) {
-        if (isValidPassword(p)) password = p;
+        if (Validator::isValidPassword(p)) password = p;
     }
     string getPassword() { return password; }
+
+    virtual void display() {
+        cout << "Name: " << name << "\n";
+        cout << "ID: " << id << "\n";
+        cout << "Password: " << password << "\n";
+    }
 };
 
 class Client : public Person {
@@ -62,45 +69,43 @@ public:
             recipient.deposit(amount);
         }
     }
-    void display() {
-        cout << "Client Name: " << name << "\n";
-        cout << "ID: " << id << "\n";
+    void display() override {
+        Person::display();
         cout << "Balance: " << balance << "\n";
-        cout<<"--------------------------\n";
+        cout << "--------------------------\n";
     }
 };
 
 class Employee : public Person {
-private:
+protected:
     double salary;
 
 public:
     void setSalary(double s) { salary = s; }
     double getSalary() { return salary; }
 
-    void display() {
-        cout << "Employee Name: " << name << "\n";
-        cout << "ID: " << id << "\n";
+    void display() override {
+        Person::display();
         cout << "Salary: " << salary << "\n";
-        cout<<"--------------------------\n";
+        cout << "--------------------------\n";
     }
 };
-class Admin : public Person {
-    private:
-    double salary;
+class Admin : public Employee {
+ 
     public:
-    void setSalary(double s) { salary = s; }
-    double getSalary() { return salary; }
+
+   double getSalary() { return salary; }
+
+    
     void minsalary(double s) { 
         if(s>=5000){ 
         salary=s; 
         }   
     }
-    void display() {
-        cout << "Admin Name: " << name << "\n";
-        cout << "ID: " << id << "\n";
+    void display() override {
+        Person::display();
         cout << "Salary: " << salary << "\n";
-        cout<<"--------------------------\n";
+        cout << "--------------------------\n";
     }
 };
 int main() {

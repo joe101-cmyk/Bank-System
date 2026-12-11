@@ -1,0 +1,25 @@
+# Build outputs
+*.o
+*.obj
+*.exe
+*.out
+build/
+dist/
+
+# IDE / editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temp / backups
+*.log
+*.tmp
+*.bak
+*~

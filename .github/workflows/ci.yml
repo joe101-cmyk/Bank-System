@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile (C++17)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile all sources
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -Wall -Wextra -Iinclude *.cpp -o build/bank-system
+
+      - name: Verify binary
+        run: test -x build/bank-system && file build/bank-system
